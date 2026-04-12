@@ -157,12 +157,16 @@ def main():
             loss = trainer.train_epoch(train_loader, alpha, epoch=epoch)
 
             is_sbnet = isinstance(model, SBNet)
-            
+
             if is_sbnet:
                 acc_seen_face = evaluator.accuracy(test_dataset, modality="face")
                 acc_seen_voice = evaluator.accuracy(test_dataset, modality="voice")
-                acc_unseen_face = evaluator.accuracy(unseen_test_dataset, modality="face")
-                acc_unseen_voice = evaluator.accuracy(unseen_test_dataset, modality="voice")
+                acc_unseen_face = evaluator.accuracy(
+                    unseen_test_dataset, modality="face"
+                )
+                acc_unseen_voice = evaluator.accuracy(
+                    unseen_test_dataset, modality="voice"
+                )
                 # For overall model save decision, average them or pick one. Let's pick face as default.
                 acc_seen = (acc_seen_face + acc_seen_voice) / 2
                 acc_unseen = (acc_unseen_face + acc_unseen_voice) / 2
@@ -190,12 +194,22 @@ def main():
             if is_sbnet:
                 logger.info(
                     "[α=%.3f] Epoch %03d | Loss %.4f | Seen (F:%.2f V:%.2f) | Unseen (F:%.2f V:%.2f)",
-                    alpha, epoch, loss, acc_seen_face, acc_seen_voice, acc_unseen_face, acc_unseen_voice
+                    alpha,
+                    epoch,
+                    loss,
+                    acc_seen_face,
+                    acc_seen_voice,
+                    acc_unseen_face,
+                    acc_unseen_voice,
                 )
             else:
                 logger.info(
                     "[α=%.3f] Epoch %03d | Loss %.4f | Seen %.2f | Unseen %.2f",
-                    alpha, epoch, loss, acc_seen, acc_unseen,
+                    alpha,
+                    epoch,
+                    loss,
+                    acc_seen,
+                    acc_unseen,
                 )
 
             if config.early_stop:

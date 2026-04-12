@@ -15,7 +15,7 @@ class ExperimentConfig:
     alpha_list: Tuple[float] = (0.0,)
     embedding_dim: int = 512
     fusion: str = "linear"  # linear | gated
-    schedule: str = "random" # random | hefhev | hevhef | vfvf | fvfv
+    schedule: str = "fvfv"  # random | hefhev | hevhef | vfvf | fvfv
 
     version: str = "v3"
     seen_lang: str = "German"  # English | Hindi | German

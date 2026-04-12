@@ -51,13 +51,9 @@ def sweep_missing(
     results = []
 
     for pct in range(0, 101, step):
-        face_m, audio_m = apply_missing(
-            face, audio, pct, modality, seed
-        )
+        face_m, audio_m = apply_missing(face, audio, pct, modality, seed)
 
-        acc = evaluator.accuracy_from_tensors(
-            face_m, audio_m, labels
-        )
+        acc = evaluator.accuracy_from_tensors(face_m, audio_m, labels)
 
         results.append((pct, acc))
         print(f"[{modality.upper()} MISS {pct:3d}%] ACC = {acc:.2f}")
@@ -79,7 +75,9 @@ def main():
     # Load test dataset (in-memory)
     # --------------------------------------------------
     test_csv = f"./feature_tracker/{config.version}_test_{config.seen_lang}.csv"
-    unseen_test_csv = f"./feature_tracker/{config.version}_test_{config.unseen_lang}.csv"
+    unseen_test_csv = (
+        f"./feature_tracker/{config.version}_test_{config.unseen_lang}.csv"
+    )
 
     test_dataset = LoadData(
         csv_path=test_csv,
@@ -118,7 +116,9 @@ def main():
     # --------------------------------------------------
     # Missing-modality sweeps
     # --------------------------------------------------
-    print(f"\n=== Version: {config.version} | Seen language: {config.seen_lang} | AUDIO missing sweep ===")
+    print(
+        f"\n=== Version: {config.version} | Seen language: {config.seen_lang} | AUDIO missing sweep ==="
+    )
     sweep_missing(
         evaluator,
         test_dataset,
@@ -127,7 +127,9 @@ def main():
         seed=config.seed,
     )
 
-    print(f"\n=== Version: {config.version} | Unseen language {config.unseen_lang} | AUDIO missing sweep ===")
+    print(
+        f"\n=== Version: {config.version} | Unseen language {config.unseen_lang} | AUDIO missing sweep ==="
+    )
     sweep_missing(
         evaluator,
         unseen_test_dataset,
@@ -135,6 +137,7 @@ def main():
         step=5,
         seed=config.seed,
     )
+
 
 if __name__ == "__main__":
     main()
