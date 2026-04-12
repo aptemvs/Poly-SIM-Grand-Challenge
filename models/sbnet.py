@@ -4,11 +4,13 @@ import torch.nn.functional as F
 
 from .base import fc_block, resize_to_dim
 
+
 class SharedEmbedBranch(nn.Module):
     """
     Single shared branch for SBNet.
     Uses two FC layers and L2 normalization.
     """
+
     def __init__(self, input_dim=512, emb_dim=128, dropout=0.5):
         super().__init__()
         self.fc1 = fc_block(input_dim, emb_dim, dropout)
@@ -20,6 +22,7 @@ class SharedEmbedBranch(nn.Module):
         x = F.normalize(x, p=2, dim=1)
         return x
 
+
 class SBNet(nn.Module):
     """
     Single-branch SBNet.
@@ -29,6 +32,7 @@ class SBNet(nn.Module):
     - Face and voice are aligned to the same input dimension first.
     - Forward pass strictly expects ONE modality to be processed through the shared branch.
     """
+
     def __init__(self, config, face_dim, voice_dim):
         super().__init__()
         self.config = config

@@ -4,10 +4,12 @@ import torch.nn.functional as F
 
 from .base import EmbedBranch
 
+
 class LinearFusion(nn.Module):
     """
     Weighted linear fusion for FOP.
     """
+
     def __init__(self):
         super().__init__()
         self.w1 = nn.Parameter(torch.rand(1))
@@ -16,10 +18,12 @@ class LinearFusion(nn.Module):
     def forward(self, face, voice):
         return self.w1 * face + self.w2 * voice
 
+
 class GatedFusion(nn.Module):
     """
     Optional gated fusion for FOP.
     """
+
     def __init__(self, dim):
         super().__init__()
         self.gate = nn.Sequential(nn.Linear(dim * 2, dim), nn.Sigmoid())
@@ -28,6 +32,7 @@ class GatedFusion(nn.Module):
         gate = self.gate(torch.cat([face, voice], dim=1))
         return gate * face + (1.0 - gate) * voice
 
+
 class FOP(nn.Module):
     """
     Two-branch FOP model.
@@ -35,6 +40,7 @@ class FOP(nn.Module):
     Returns:
         fused, logits, face_e, voice_e
     """
+
     def __init__(self, config, face_dim, voice_dim):
         super().__init__()
         self.config = config

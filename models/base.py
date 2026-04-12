@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+
 def resize_to_dim(x, target_dim=512):
     """
     Pads or truncates input tensor to target_dim.
@@ -21,6 +22,7 @@ def resize_to_dim(x, target_dim=512):
 
     return x
 
+
 def fc_block(in_dim, out_dim, dropout=0.5):
     return nn.Sequential(
         nn.Linear(in_dim, out_dim),
@@ -29,10 +31,12 @@ def fc_block(in_dim, out_dim, dropout=0.5):
         nn.Dropout(dropout),
     )
 
+
 class EmbedBranch(nn.Module):
     """
     Simple embedding branch for FOP.
     """
+
     def __init__(self, feat_dim, emb_dim, dropout=0.5):
         super().__init__()
         self.fc = fc_block(feat_dim, emb_dim, dropout)
