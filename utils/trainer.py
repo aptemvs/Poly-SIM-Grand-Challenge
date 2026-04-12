@@ -4,6 +4,7 @@ from tqdm import tqdm
 from utils.losses import OrthogonalProjectionLoss
 from models.sbnet import SBNet
 
+
 class Trainer:
     def __init__(self, model, config):
         self.model = model.to(config.device)
@@ -26,7 +27,7 @@ class Trainer:
         elif schedule == "fvfv":
             return "face" if epoch % 2 == 0 else "voice"
         else:
-            return "face" # Default fallback
+            return "face"  # Default fallback
 
     def train_epoch(self, loader, alpha, logger=None, epoch=0):
         self.model.train()
@@ -67,16 +68,17 @@ class Trainer:
                         face[idx] = 0
 
             if is_sbnet:
-                current_modality = self._get_modality_for_batch(batch_idx, num_batches, epoch)
-                fused, logits, _, _ = self.model(face=face, voice=audio, modality=current_modality)
+                current_modality = self._get_modality_for_batch(
+                    batch_idx, num_batches, epoch
+                )
+                fused, logits, _, _ = self.model(
+                    face=face, voice=audio, modality=current_modality
+                )
             else:
                 # For FOP or other architectures
                 fused, logits, _, _ = self.model(face=face, voice=audio)
 
-            loss = (
-                self.ce(logits, labels)
-                + alpha * self.opl(fused, labels)
-            )
+            loss = self.ce(logits, labels) + alpha * self.opl(fused, labels)
 
             # loss = self.ce(logits, labels)
 

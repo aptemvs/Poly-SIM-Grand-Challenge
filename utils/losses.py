@@ -2,6 +2,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
+
 class OrthogonalProjectionLoss(nn.Module):
     def forward(self, feats, labels):
         feats = F.normalize(feats, dim=1)

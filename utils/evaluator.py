@@ -1,6 +1,7 @@
 import torch
 from models.sbnet import SBNet
 
+
 class Evaluator:
     def __init__(self, model, config):
         self.model = model
@@ -32,7 +33,7 @@ class Evaluator:
                 _, logits, _, _ = self.model(face=face, voice=audio, modality=modality)
             else:
                 _, logits, _, _ = self.model(face=face, voice=audio)
-            
+
             preds = logits.argmax(dim=1)
             correct = (preds == labels).sum().item()
         return 100.0 * correct / labels.size(0)
